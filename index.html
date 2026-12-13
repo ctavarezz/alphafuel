@@ -319,7 +319,7 @@ $('#q').addEventListener('input',e=>{q=e.target.value;render()});
 const S={Costco:'https://www.costco.com/CatalogSearch?keyword=',Walmart:'https://www.walmart.com/search?q=',Target:'https://www.target.com/s?searchTerm=',Amazon:'https://www.amazon.com/s?k='};
 
 const GO=[
-['Chocolate milk','16 oz bottle',400,16,'The best gas-station pick: carbs, protein and fluid in one.',1],
+['Straus organic chocolate milk','1 cup (8 oz)',230,16,'Organic whole milk and lactose free, in a 32 oz glass bottle (4 cups). Carbs, protein and fluid in one. Pour 2 cups into a shaker bottle for after practice: about 460 kcal and 32 g protein.',1,'straus organic chocolate milk',['Target','Amazon']],
 ['Trail mix','½ cup',350,10,'Get the kind with nuts, raisins and chocolate. Pre-bag portions.',0],
 ['Bagel + peanut butter','1 bagel, 2 tbsp PB',490,18,'Make it before you leave. Holds up all day.',0],
 ['PB&J sandwich','1 sandwich',400,14,'Make 3 at once on Sunday and bag them.',0],
@@ -344,8 +344,8 @@ const QM=[
 const COMBO=[
 ['The bag stash',['½ cup trail mix','2 oz beef jerky','1 Boost Plus'],870,42],
 ['Before school',['1 Boost Plus','2 pouches mini muffin bites'],740,18],
-['Gas station stop',['16 oz chocolate milk','1 sleeve peanut butter crackers','1 banana'],720,21],
-['After practice',['Bagel with 2 tbsp peanut butter','16 oz chocolate milk'],890,34],
+['Quick stop',['2 cups Straus organic chocolate milk','1 sleeve peanut butter crackers','1 banana'],780,37],
+['After practice',['Bagel with 2 tbsp peanut butter','2 cups Straus organic chocolate milk'],950,50],
 ['Long tournament day',['2 PB&J sandwiches','½ cup trail mix','2 granola bars'],1530,46]
 ];
 const each=v=>v<1?Math.round(v*100)+'¢':'$'+v.toFixed(2);
