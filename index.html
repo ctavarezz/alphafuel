@@ -79,7 +79,7 @@ input{min-height:44px;border-radius:10px;border:2px solid var(--line);background
 .rc .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
 .rc h3{font-size:21px}
 .tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap;background:var(--soft)}
-.tag.Smoothie{background:#d7f0df;color:#0b4d27}.tag.Shake{background:#fbefc2;color:#5a4500}.tag.Meal{background:#262626;color:#fff}
+.tag.Smoothie{background:#d7f0df;color:#0b4d27}.tag.Shake{background:#fbefc2;color:#5a4500}.tag.Breakfast{background:#ffe1c2;color:#6b3300}.tag.Lunch{background:#262626;color:#fff}
 .nums{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
 .nums b{font:28px "Archivo Black",sans-serif;color:var(--grn)}
 .nums b.p{color:var(--ink)}
@@ -197,17 +197,17 @@ const R=[
 ['Shake','Strawberry',560,23,4,['1 cup strawberry ice cream','1 cup frozen strawberries','1 cup whole milk','½ cup full-fat Greek yogurt'],shake],
 ['Shake','Mocha',560,37,4,['1 cup chocolate ice cream','½ cup cold brew coffee','1 cup whole milk','1 scoop chocolate whey'],shake],
 // Meals
-['Meal','Overnight PB oats',935,36,5,['1 cup dry oats','1 cup whole milk','½ cup full-fat Greek yogurt','2 tbsp peanut butter','1 banana, sliced','1 tbsp honey'],['Stir oats, milk, yogurt and honey in a jar or container.','Swirl in the peanut butter.','Refrigerate overnight. Top with banana in the morning. Eat cold or microwave 1–2 minutes.']],
-['Meal','Breakfast burrito',660,39,10,['1 large flour tortilla','3 eggs','1 oz shredded cheddar (¼ cup)','½ cup black beans, drained','Salsa'],['Scramble the eggs in a pan over medium heat.','Warm the beans in the microwave.','Fill the tortilla with eggs, beans, cheese and salsa, then roll it up.','Make 5 at once, wrap in foil and freeze. Microwave 2 minutes from frozen.']],
-['Meal','Chicken rice bowl',900,48,20,['6 oz boneless chicken thighs','1½ cups cooked rice','½ avocado','1 tbsp olive oil','Salsa, salt, garlic powder'],['Season the chicken with salt and garlic powder.','Cook in the oil over medium-high, 5–6 minutes per side, until cooked through.','Slice and serve over rice with avocado and salsa.']],
-['Meal','One-pot beef pasta',1000,50,25,['Makes 4: 1 lb pasta','1½ lb ground beef 80/20','24 oz jar marinara','1 cup shredded mozzarella'],['Brown the beef in a big pot, 8 minutes. Keep the fat.','Add the marinara and 4 cups of water. Bring to a boil.','Add the pasta and simmer, stirring, until tender and most of the liquid is gone (10–12 minutes).','Top with mozzarella and cover until it melts. Numbers are per serving (¼ of the pot).']],
-['Meal','Tuna melt bagel',705,47,8,['1 large bagel','1 can tuna in oil, drained','1 tbsp mayo','1 slice cheddar (1 oz)'],['Mix the tuna and mayo.','Spread on both bagel halves and top with cheese.','Toast or broil 3–4 minutes until the cheese melts.']],
-['Meal','Loaded chicken quesadilla',1150,71,10,['2 large flour tortillas','1 cup shredded cheese','4 oz cooked or rotisserie chicken','2 tbsp sour cream'],['Lay a tortilla in a dry pan over medium heat.','Add half the cheese, the chicken, the rest of the cheese, then the second tortilla.','Cook 2–3 minutes per side until crispy. Serve with sour cream.']],
-['Meal','Egg fried rice with ham',900,47,12,['2 cups cooked rice (day-old is best)','3 eggs','4 oz diced ham','½ cup frozen peas and carrots','1 tbsp oil','1 tbsp soy sauce'],['Heat the oil in a pan over high heat and cook the ham and veggies 2 minutes.','Push to the side, scramble the eggs in the empty space.','Add the rice and soy sauce and stir-fry 3–4 minutes.']],
-['Meal','Greek yogurt parfait',690,30,3,['1 cup full-fat Greek yogurt','½ cup granola','½ cup berries','1 tbsp honey','2 tbsp sliced almonds'],['Layer yogurt, granola and berries in a bowl or jar.','Drizzle with honey and top with almonds.']]
+['Breakfast','Overnight PB oats',935,36,5,['1 cup dry oats','1 cup whole milk','½ cup full-fat Greek yogurt','2 tbsp peanut butter','1 banana, sliced','1 tbsp honey'],['Stir oats, milk, yogurt and honey in a jar or container.','Swirl in the peanut butter.','Refrigerate overnight. Top with banana in the morning. Eat cold or microwave 1–2 minutes.']],
+['Breakfast','Breakfast burrito',660,39,10,['1 large flour tortilla','3 eggs','1 oz shredded cheddar (¼ cup)','½ cup black beans, drained','Salsa'],['Scramble the eggs in a pan over medium heat.','Warm the beans in the microwave.','Fill the tortilla with eggs, beans, cheese and salsa, then roll it up.','Make 5 at once, wrap in foil and freeze. Microwave 2 minutes from frozen.']],
+['Breakfast','Greek yogurt parfait',690,30,3,['1 cup full-fat Greek yogurt','½ cup granola','½ cup berries','1 tbsp honey','2 tbsp sliced almonds'],['Layer yogurt, granola and berries in a bowl or jar.','Drizzle with honey and top with almonds.']],
+['Lunch','Chicken rice bowl',900,48,20,['6 oz boneless chicken thighs','1½ cups cooked rice','½ avocado','1 tbsp olive oil','Salsa, salt, garlic powder'],['Season the chicken with salt and garlic powder.','Cook in the oil over medium-high, 5–6 minutes per side, until cooked through.','Slice and serve over rice with avocado and salsa.']],
+['Lunch','One-pot beef pasta',1000,50,25,['Makes 4: 1 lb pasta','1½ lb ground beef 80/20','24 oz jar marinara','1 cup shredded mozzarella'],['Brown the beef in a big pot, 8 minutes. Keep the fat.','Add the marinara and 4 cups of water. Bring to a boil.','Add the pasta and simmer, stirring, until tender and most of the liquid is gone (10–12 minutes).','Top with mozzarella and cover until it melts. Numbers are per serving (¼ of the pot).']],
+['Lunch','Tuna melt bagel',705,47,8,['1 large bagel','1 can tuna in oil, drained','1 tbsp mayo','1 slice cheddar (1 oz)'],['Mix the tuna and mayo.','Spread on both bagel halves and top with cheese.','Toast or broil 3–4 minutes until the cheese melts.']],
+['Lunch','Loaded chicken quesadilla',1150,71,10,['2 large flour tortillas','1 cup shredded cheese','4 oz cooked or rotisserie chicken','2 tbsp sour cream'],['Lay a tortilla in a dry pan over medium heat.','Add half the cheese, the chicken, the rest of the cheese, then the second tortilla.','Cook 2–3 minutes per side until crispy. Serve with sour cream.']],
+['Lunch','Egg fried rice with ham',900,47,12,['2 cups cooked rice (day-old is best)','3 eggs','4 oz diced ham','½ cup frozen peas and carrots','1 tbsp oil','1 tbsp soy sauce'],['Heat the oil in a pan over high heat and cook the ham and veggies 2 minutes.','Push to the side, scramble the eggs in the empty space.','Add the rice and soy sauce and stir-fry 3–4 minutes.']]
 ].map((r,i)=>({i,t:r[0],n:r[1],k:r[2],p:r[3],m:r[4],g:r[5],s:r[6],note:r[7]||''}));
 
-const TYPES=[['All','All recipes'],['Smoothie','Smoothies'],['Shake','Homemade shakes'],['Meal','Easy meals']];
+const TYPES=[['All','All recipes'],['Smoothie','Smoothies'],['Shake','Homemade shakes'],['Breakfast','Breakfast'],['Lunch','Lunch & dinner']];
 let type='All',q='';
 const label=t=>TYPES.find(x=>x[0]===t)[1];
 function render(){
@@ -215,7 +215,7 @@ function render(){
  const s=q.trim().toLowerCase(),L=R.filter(r=>(type==='All'||r.t===type)&&(!s||(r.n+' '+r.g.join(' ')+' '+r.note).toLowerCase().includes(s)));
  $('#rhead').textContent=label(type);
  $('#rcount').textContent=L.length+' recipe'+(L.length===1?'':'s')+(s?' matching “'+q.trim()+'”':'');
- $('#grid').innerHTML=L.length?L.map(r=>`<article class="rc"><div class="top"><h3>${esc(r.n)}</h3><span class="tag ${r.t}">${r.t==='Shake'?'Shake':r.t}</span></div><div class="nums"><div><b>${r.k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${r.p}</b><span>g protein</span></div><div class="small">${r.m} min</div></div>${r.note?`<p class="small" style="margin:0">${esc(r.note)}</p>`:''}<ul>${r.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><details><summary>How to make it</summary><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details></article>`).join(''):'<div class="empty">No recipes match that. Try “peanut butter” or “chicken”.</div>';
+ $('#grid').innerHTML=L.length?L.map(r=>`<article class="rc"><div class="top"><h3>${esc(r.n)}</h3><span class="tag ${r.t}">${r.t==='Lunch'?'Lunch / dinner':r.t}</span></div><div class="nums"><div><b>${r.k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${r.p}</b><span>g protein</span></div><div class="small">${r.m} min</div></div>${r.note?`<p class="small" style="margin:0">${esc(r.note)}</p>`:''}<ul>${r.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><details><summary>How to make it</summary><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details></article>`).join(''):'<div class="empty">No recipes match that. Try “peanut butter” or “chicken”.</div>';
 }
 render();
 $('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;render()});
