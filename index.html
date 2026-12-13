@@ -45,7 +45,7 @@ input{min-height:44px;border-radius:10px;border:2px solid var(--line);background
   <div>
    <h1>Alpha <span>Fuel</span></h1>
    <p class="lead">Smoothies, homemade shakes and easy meals for athletes who need to eat more, with the calories and protein for each, plus where to buy it all for less.</p>
-   <div class="jump"><a href="#recipes">Recipes</a><a href="#go">On the go</a><a href="#buy" class="alt">Where to buy</a></div>
+   <div class="jump"><a href="#recipes">Recipes</a><a href="#plan">Meal plan</a><a href="#go">On the go</a><a href="#buy" class="alt">Where to buy</a></div>
   </div>
   <div class="glass" aria-hidden="true">
    <svg viewBox="0 0 360 330">
@@ -105,6 +105,86 @@ input{min-height:44px;border-radius:10px;border:2px solid var(--line);background
   <div class="grid" id="grid"></div>
   <div class="boost"><b>Need more?</b><span>+1 tbsp olive oil in a smoothie ≈ 120 kcal, you won't taste it</span><span>+2 tbsp peanut butter ≈ 190</span><span>+½ cup dry oats ≈ 150</span><span>Whole milk instead of water ≈ +150 a cup</span></div>
   <p class="small" style="margin-top:14px">Calories and protein are about, worked out from typical labels. Brands and portions vary.</p>
+ </div>
+</section>
+
+<style>
+#plan .wrap{display:grid;gap:28px}
+#plan .lead{max-width:66ch;margin:10px 0 0;font-size:17px}
+.rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.rules div{background:var(--soft);border-radius:14px;padding:14px}
+.rules b{display:block;font:22px/1.1 "Archivo Black",sans-serif;color:var(--grn);margin-bottom:4px}
+.rules div.warn{background:var(--blk);color:#fff}.rules div.warn b{color:var(--gold)}
+.calc{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;background:var(--soft);border-radius:16px;padding:16px}
+.calc label{display:block;font-size:13px;font-weight:600}
+.calc input{width:140px}
+.calc .out b{font:clamp(28px,5vw,40px)/1 "Archivo Black",sans-serif;color:var(--grn);display:block}
+.day{display:flex;gap:4px;height:64px;border-radius:12px;overflow:hidden}
+.day button{flex:var(--w);min-width:0;border-radius:0;padding:4px 6px;background:var(--soft);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;font-size:13px;line-height:1.2;position:relative;overflow:hidden}
+.day button i{position:absolute;inset:auto 0 0 0;height:6px;background:var(--line)}
+.day button i s{display:block;height:100%;background:var(--grn);text-decoration:none}
+.day button[aria-pressed=true]{background:var(--blk);color:#fff}
+.day button b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.daytot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:14px;color:var(--mute)}
+.mb{display:grid;gap:18px}
+@media(min-width:900px){.mb{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+.mb h3{font-size:24px}
+.inc{display:grid;gap:6px;margin:10px 0 16px;padding:0;list-style:none;font-size:15px}
+.inc li b{color:var(--grn)}
+.fg{margin-top:14px}
+.fg h4{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--mute)}
+.fg div{display:flex;flex-wrap:wrap;gap:6px}
+.fg button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;padding:0 12px}
+.fg button span{color:var(--grn);margin-left:6px}
+.fg button:hover{border-color:var(--grn)}
+.tray{background:var(--blk);color:#fff;border-radius:16px;padding:16px;display:grid;gap:10px;position:sticky;top:70px}
+.tray big{font:clamp(34px,6vw,48px)/1 "Archivo Black",sans-serif;color:var(--gold)}
+.tray .bar{height:12px;border-radius:6px;background:#2b2b2b;overflow:hidden}
+.tray .bar i{display:block;height:100%;background:var(--gold);width:0}
+.tray ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tray li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:15px}
+.tray li button{min-height:36px;min-width:36px;padding:0;background:#2b2b2b;color:#fff}
+.tray .clear{background:transparent;color:#c9cec9;justify-self:start;padding:0}
+.tray p{margin:0;color:#c9cec9;font-size:14px}
+</style>
+<section id="plan" class="band">
+ <div class="wrap">
+  <div>
+   <h2>Bulk-up meal plan</h2>
+   <p class="lead">Eat 4,000–6,000 calories a day across 5 meals, one every 2–3 hours. Good food is what lets your body add lean muscle, recover fast, and keep your energy steady. Adjust the calories to what you need.</p>
+  </div>
+  <div class="rules">
+   <div><b>1 g protein per lb</b>Every day while training. A 160 lb player needs about 160 g.</div>
+   <div><b>Lean meat every meal</b>Plus 2 protein shakes a day to reach your protein number.</div>
+   <div><b>5 meals a day</b>Every 2–3 hours keeps your metabolism, energy and muscle-building going all day.</div>
+   <div class="warn"><b>Skip fast food</b>It's empty calories, and the processed food can wipe out your gains.</div>
+  </div>
+  <form class="calc" id="pc" onsubmit="return false">
+   <div><label for="wt">Your weight (lb)</label><input id="wt" type="number" inputmode="numeric" min="60" max="400" placeholder="160"></div>
+   <div class="out"><b id="pday">—</b><span class="small">grams of protein a day</span></div>
+   <div class="out"><b id="pmeal">—</b><span class="small">grams per meal, across 5 meals</span></div>
+  </form>
+  <div>
+   <div class="day" id="day" role="tablist" aria-label="Meals of the day"></div>
+   <div class="daytot"><span>Tap a meal, then tap foods to build it.</span><span id="daytot"></span></div>
+  </div>
+  <div class="mb">
+   <div>
+    <h3 id="mname">Breakfast</h3>
+    <p class="small" id="mgoal" style="margin:4px 0 0"></p>
+    <ul class="inc" id="minc"></ul>
+    <div id="mfoods"></div>
+    <p class="small" style="margin-top:14px">Calories are per serving. Eat enough servings to reach the meal goal.</p>
+   </div>
+   <aside class="tray" aria-live="polite">
+    <span>This meal</span>
+    <div><big id="tk">0</big> <span id="tgoal"></span></div>
+    <div class="bar"><i id="tfill"></i></div>
+    <p id="tmsg">Tap foods to add servings.</p>
+    <ul id="tlist"></ul>
+    <button class="clear" id="tclear">Clear this meal</button>
+   </aside>
+  </div>
  </div>
 </section>
 
@@ -272,6 +352,52 @@ const I=[
 ['Canned tuna in oil','Multi-packs.','tuna in oil',['Costco','Walmart','Amazon']]
 ];
 $('#items').innerHTML=I.map(([n,tip,qs,st])=>`<div class="it"><div><h3>${esc(n)}</h3><p>${esc(tip)}</p></div><div class="stores">${st.map(x=>Array.isArray(x)?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div></div>`).join('');
+
+// ---- meal plan ----
+{
+const G={P:'Protein',S:'Starch',F:'Fruit & veg',D:'Dairy'};
+const MEALS=[
+{n:'Breakfast',lo:1000,hi:0,inc:[['Complex carbs and fiber','whole wheat cereal, bagel or toast, oatmeal'],['Protein','bacon, ham, peanut butter, lunch meat, protein powder in oatmeal or cereal'],['Simple carbs','banana, apple, 100% juice'],['Dairy','milk, yogurt']],
+ f:[['Cereal (add protein powder)',120,'S'],['Bagel',200,'S'],['Toast',75,'S'],['Oatmeal',160,'S'],['Pancake',75,'S'],['Eggs',200,'P'],['Bacon',180,'P'],['Sausage',220,'P'],['Ham',205,'P'],['Peanut butter',90,'P'],['Banana',105,'F'],['Orange juice',110,'F'],['Apple juice',110,'F'],['Whole milk',150,'D']]},
+{n:'Snack 1',lo:500,hi:800,inc:[['Ideas','protein shake, nuts, dried fruit, PB&J, protein bar']],
+ f:[['Protein shake (500–1,000)',500,'P'],['Protein bar',400,'P'],['Mixed nuts',165,'P'],['Trail mix',225,'P'],['PB&J',240,'S'],['Granola bar',225,'S']]},
+{n:'Lunch',lo:1000,hi:0,inc:[['Complex carbs and fiber','whole wheat sandwich, beans, nuts'],['Protein','lunch meat, chicken breast, peanut butter'],['Simple carbs','apple, orange, melon, pear, carrots, cucumber'],['Dairy','milk, yogurt, cheese on the sandwich']],
+ f:[['Meat sandwich',400,'P'],['Chicken breast',225,'P'],['Meatballs',285,'P'],['Mixed nuts',165,'P'],['PB&J',240,'S'],['Rice',200,'S'],['Apple',80,'F'],['Orange',80,'F'],['Grapes',80,'F'],['Carrots',80,'F'],['Cucumber',60,'F'],['Edamame',60,'F'],['Cheese',115,'D']]},
+{n:'Snack 2',lo:500,hi:800,inc:[['Ideas','protein shake, nuts, dried fruit, PB&J, protein bar']],
+ f:[['Protein shake (500–1,000)',500,'P'],['Protein bar',400,'P'],['Almonds',165,'P'],['Trail mix',225,'P'],['PB&J',240,'S'],['Granola bar',225,'S']]},
+{n:'Dinner',lo:1000,hi:0,inc:[['Complex carbs and fiber','whole wheat pasta, brown rice'],['Protein','steak, chicken, pork chops, beans'],['Simple carbs','fruit, cooked vegetables, edamame'],['Dairy','cheese, milk, yogurt for dessert']],
+ f:[['Chicken',225,'P'],['Tri tip',225,'P'],['Pork',275,'P'],['Ham',205,'P'],['Shrimp',100,'P'],['Salmon',360,'P'],['Pasta',240,'S'],['Rice',200,'S'],['Fruit',80,'F'],['Peas',65,'F'],['Broccoli',125,'F'],['Green beans',60,'F'],['Spinach',50,'F'],['Edamame',60,'F'],['Cheese',115,'D'],['Whole milk',150,'D']]}
+];
+let cur=0,pick=MEALS.map(()=>({}));
+try{const o=JSON.parse(localStorage.getItem('af-plan')||'null');if(Array.isArray(o)&&o.length===5)pick=o}catch(e){}
+const save=()=>{try{localStorage.setItem('af-plan',JSON.stringify(pick))}catch(e){}};
+const tot=i=>Object.entries(pick[i]).reduce((a,[k,n])=>a+(MEALS[i].f[k]?MEALS[i].f[k][1]*n:0),0);
+const goalTxt=m=>m.hi?`${m.lo}–${m.hi.toLocaleString()} kcal`:`${m.lo.toLocaleString()}+ kcal`;
+function draw(){
+ const m=MEALS[cur],t=tot(cur);
+ $('#day').innerHTML=MEALS.map((x,i)=>{const v=tot(i);return `<button role="tab" data-m="${i}" aria-pressed="${i===cur}" style="--w:${x.hi||x.lo}"><b>${x.n}</b>${v?v.toLocaleString()+' kcal':goalTxt(x)}<i><s style="width:${Math.min(100,v/x.lo*100)}%"></s></i></button>`}).join('');
+ const day=MEALS.reduce((a,_,i)=>a+tot(i),0);
+ $('#daytot').textContent=day?`Day so far: ${day.toLocaleString()} kcal of 4,000+`:'Day goal: 4,000–6,000 kcal';
+ $('#mname').textContent=m.n;$('#mgoal').textContent='Goal: '+goalTxt(m);
+ $('#minc').innerHTML=m.inc.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('');
+ $('#mfoods').innerHTML=Object.keys(G).map(g=>{const L=m.f.map((f,i)=>[f,i]).filter(([f])=>f[2]===g);return L.length?`<div class="fg"><h4>${G[g]}</h4><div>${L.map(([f,i])=>`<button data-f="${i}">${esc(f[0])}<span>${f[1]}</span></button>`).join('')}</div></div>`:''}).join('');
+ $('#tk').textContent=t.toLocaleString();$('#tgoal').textContent='of '+goalTxt(m);
+ $('#tfill').style.width=Math.min(100,t/m.lo*100)+'%';
+ const left=m.lo-t;
+ $('#tmsg').textContent=!t?'Tap foods to add servings.':left>0?`${left.toLocaleString()} kcal to go.`:(m.hi&&t>m.hi?'Over the snack range. That’s fine on a big training day.':'Meal goal hit. Nice.');
+ const P=Object.entries(pick[cur]).filter(([,n])=>n>0);
+ $('#tlist').innerHTML=P.map(([k,n])=>{const f=m.f[k];return `<li><span>${n}× ${esc(f[0])}</span><span>${(f[1]*n).toLocaleString()}</span><button data-r="${k}" aria-label="Remove one ${esc(f[0])}">−</button></li>`}).join('');
+ $('#tclear').hidden=!P.length;
+}
+draw();
+$('#day').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.m;draw()});
+$('#mfoods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;pick[cur][k]=(pick[cur][k]||0)+1;save();draw()});
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.r;pick[cur][k]=Math.max(0,(pick[cur][k]||0)-1);if(!pick[cur][k])delete pick[cur][k];save();draw()});
+$('#tclear').addEventListener('click',()=>{pick[cur]={};save();draw()});
+const pw=()=>{const w=Math.round(Number($('#wt').value));const ok=w>=60&&w<=400;$('#pday').textContent=ok?w:'—';$('#pmeal').textContent=ok?Math.round(w/5):'—';try{localStorage.setItem('af-wt',ok?String(w):'')}catch(e){}};
+try{const w=localStorage.getItem('af-wt');if(w)$('#wt').value=w}catch(e){}
+pw();$('#wt').addEventListener('input',pw);
+}
 }
 </script>
 </body>
