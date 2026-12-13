@@ -156,6 +156,8 @@ const R=[
 ['Smoothie','Mocha almond',655,40,3,['1 cup cold brew coffee','1 cup whole milk','1 scoop chocolate whey','2 tbsp almond butter','1 banana','1 tbsp honey'],blend],
 ['Smoothie','Strawberry cheesecake',605,36,3,['1 cup cottage cheese 4%','1 cup frozen strawberries','1 cup whole milk','2 graham cracker sheets','1 tbsp honey'],blend],
 ['Smoothie','Sneaky green',580,35,3,['½ avocado','1 cup spinach','1 banana','1 cup whole milk','1 scoop vanilla whey','1 tbsp honey'],blend],
+['Smoothie','Peanut Butter Moo’d (Jamba-style)',730,43,3,['1 cup chocolate milk','1 frozen banana','2 tbsp peanut butter','½ cup vanilla frozen yogurt','1 scoop chocolate whey','½ cup ice'],['Pour in the chocolate milk first.','Add the banana, peanut butter, frozen yogurt, whey and ice.','Blend 45–60 seconds until thick and smooth.'],'Homemade copycat of the Jamba menu item, with whey added. Not Jamba’s official recipe.'],
+['Smoothie','White Gummi (Jamba-style)',555,30,3,['½ cup peach nectar or peach juice','½ cup soy milk','1 cup rainbow sherbet (pineapple, orange, lime, raspberry)','½ cup frozen mango','1 scoop vanilla whey'],['Pour in the peach nectar and soy milk.','Add the sherbet, mango and whey.','Blend 30–40 seconds. Keep it short so it stays thick.'],'Homemade copycat of the Jamba menu item, with whey added. Rainbow sherbet stands in for Jamba’s four sherbets. Not Jamba’s official recipe.'],
 // Shakes
 ['Shake','Chocolate peanut butter',745,44,4,['1 cup chocolate ice cream','1 cup whole milk','2 tbsp peanut butter','1 scoop chocolate whey'],shake],
 ['Shake','Cookies and cream',750,39,4,['1 cup vanilla ice cream','1 cup whole milk','4 chocolate sandwich cookies','1 scoop vanilla whey'],shake],
@@ -172,17 +174,17 @@ const R=[
 ['Meal','Loaded chicken quesadilla',1150,71,10,['2 large flour tortillas','1 cup shredded cheese','4 oz cooked or rotisserie chicken','2 tbsp sour cream'],['Lay a tortilla in a dry pan over medium heat.','Add half the cheese, the chicken, the rest of the cheese, then the second tortilla.','Cook 2–3 minutes per side until crispy. Serve with sour cream.']],
 ['Meal','Egg fried rice with ham',900,47,12,['2 cups cooked rice (day-old is best)','3 eggs','4 oz diced ham','½ cup frozen peas and carrots','1 tbsp oil','1 tbsp soy sauce'],['Heat the oil in a pan over high heat and cook the ham and veggies 2 minutes.','Push to the side, scramble the eggs in the empty space.','Add the rice and soy sauce and stir-fry 3–4 minutes.']],
 ['Meal','Greek yogurt parfait',690,30,3,['1 cup full-fat Greek yogurt','½ cup granola','½ cup berries','1 tbsp honey','2 tbsp sliced almonds'],['Layer yogurt, granola and berries in a bowl or jar.','Drizzle with honey and top with almonds.']]
-].map((r,i)=>({i,t:r[0],n:r[1],k:r[2],p:r[3],m:r[4],g:r[5],s:r[6]}));
+].map((r,i)=>({i,t:r[0],n:r[1],k:r[2],p:r[3],m:r[4],g:r[5],s:r[6],note:r[7]||''}));
 
 const TYPES=[['All','All recipes'],['Smoothie','Smoothies'],['Shake','Homemade shakes'],['Meal','Easy meals']];
 let type='All',q='';
 const label=t=>TYPES.find(x=>x[0]===t)[1];
 function render(){
  $('#types').innerHTML=TYPES.map(([v,l])=>`<button data-t="${v}" aria-pressed="${v===type}">${l==='All recipes'?'All':l}</button>`).join('');
- const s=q.trim().toLowerCase(),L=R.filter(r=>(type==='All'||r.t===type)&&(!s||(r.n+' '+r.g.join(' ')).toLowerCase().includes(s)));
+ const s=q.trim().toLowerCase(),L=R.filter(r=>(type==='All'||r.t===type)&&(!s||(r.n+' '+r.g.join(' ')+' '+r.note).toLowerCase().includes(s)));
  $('#rhead').textContent=label(type);
  $('#rcount').textContent=L.length+' recipe'+(L.length===1?'':'s')+(s?' matching “'+q.trim()+'”':'');
- $('#grid').innerHTML=L.length?L.map(r=>`<article class="rc"><div class="top"><h3>${esc(r.n)}</h3><span class="tag ${r.t}">${r.t==='Shake'?'Shake':r.t}</span></div><div class="nums"><div><b>${r.k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${r.p}</b><span>g protein</span></div><div class="small">${r.m} min</div></div><ul>${r.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><details><summary>How to make it</summary><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details></article>`).join(''):'<div class="empty">No recipes match that. Try “peanut butter” or “chicken”.</div>';
+ $('#grid').innerHTML=L.length?L.map(r=>`<article class="rc"><div class="top"><h3>${esc(r.n)}</h3><span class="tag ${r.t}">${r.t==='Shake'?'Shake':r.t}</span></div><div class="nums"><div><b>${r.k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${r.p}</b><span>g protein</span></div><div class="small">${r.m} min</div></div>${r.note?`<p class="small" style="margin:0">${esc(r.note)}</p>`:''}<ul>${r.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><details><summary>How to make it</summary><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details></article>`).join(''):'<div class="empty">No recipes match that. Try “peanut butter” or “chicken”.</div>';
 }
 render();
 $('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;render()});
