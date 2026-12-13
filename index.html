@@ -5,111 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>Alpha Fuel</title>
+<meta name="description" content="Smoothies, homemade shakes and easy meals for athletes, with calories and protein, plus where to buy the ingredients for less.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1210);--ink:light-dark(#121212,#f2f2ee);--mute:light-dark(#5a5f5b,#a9b0ab);--blk:#0d0d0d;--grn:#0f7a3d;--gold:#e0b400;--soft:light-dark(#eef5f0,#18201b);--line:light-dark(#dfe8e2,#2a342e);--card:light-dark(#ffffff,#141a16)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(24px,4vw,34px)}
-.band{padding-block:clamp(20px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1100px;margin:0 auto}
-button,input,select{font:inherit;font-size:16px}
-button{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button:disabled{opacity:.45;cursor:default}
-input,select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
-label{display:block;font-size:13px;font-weight:600}
+h2{font-size:clamp(28px,4.5vw,42px)}
+a{color:inherit}
+.band{padding-block:clamp(28px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+button,input{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
 .small{font-size:13px;color:var(--mute)}
-[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* header */
-#hero{background:var(--blk);color:#fff;padding-top:max(20px,env(safe-area-inset-top,0px))}
-#hero .wrap{display:grid;gap:22px}
-@media(min-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
-.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand h1{font-size:clamp(32px,6vw,48px)}
-.brand h1 span{color:var(--gold)}
-.who{display:flex;gap:8px;align-items:center;font-weight:600}
-.who button{min-height:36px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;padding:0 12px}
-.nav{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.nav button{background:rgba(255,255,255,.12);color:#fff;min-width:44px;padding:0 12px}
-.nav b{font-size:19px;margin-inline:4px}
-.ringbox{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ring{width:min(210px,56vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--p,0%),#2b2b2b 0)}
-.ring>div{width:78%;aspect-ratio:1;border-radius:50%;background:var(--blk);display:grid;place-content:center;text-align:center}
-.ring big{font:clamp(38px,8vw,50px)/1 "Archivo Black",sans-serif;display:block}
-.ring span{font-size:14px;opacity:.85}
-.side{display:grid;gap:12px;min-width:170px}
-.side p{margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
-.bar{height:12px;border-radius:6px;background:#2b2b2b;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--grn);width:0;border-radius:6px}
-#status{font-size:13px;opacity:.85;margin:0}
-
-/* tabs */
-#tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px 16px}
-#tabs button{flex:1;max-width:260px;background:transparent;color:var(--ink);border-radius:999px}
-#tabs button[aria-selected=true]{background:var(--grn);color:#fff}
-
-/* today list */
-#today ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-#today li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 8px 8px 12px}
-#today li b{display:block;overflow-wrap:anywhere}
-#today .k{font:18px "Archivo Black",sans-serif;white-space:nowrap}
-.x{background:transparent;color:var(--mute);padding:0 10px}
-.pending{opacity:.55}
-.empty{padding:22px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);margin-top:14px}
-.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
-
-/* add */
-#add{background:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;font-weight:600;padding:0 14px}
-.chips button[aria-pressed=true]{background:var(--blk);color:#fff;border-color:var(--blk)}
-.meal{margin:12px 0 16px}
-.custom{display:grid;gap:8px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end;margin-bottom:18px}
-@media(max-width:560px){.custom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.custom .n,.custom button{grid-column:1/-1}}
-.custom button,.food button,.sm button{background:var(--grn);color:#fff}
-.tools{display:flex;gap:8px;margin:6px 0 12px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));margin-top:12px}
-.food{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:6px;align-content:space-between;border:2px solid var(--line)}
-.food h3{font:700 16px/1.25 Archivo,sans-serif}
-.food .m{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.food .m strong{font:22px "Archivo Black",sans-serif;color:var(--grn)}
-h2.sub{margin-top:30px}
-.sgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:12px}
-.sm{background:var(--blk);color:#fff;border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start}
-.sm h3{font-size:19px}
-.sm .m strong{font:26px "Archivo Black",sans-serif;color:var(--gold)}
-.sm ul{margin:0;padding-left:18px;font-size:14px;opacity:.9}
-.sm button{margin-top:4px}
-
-/* leaderboard */
-#board .team{background:var(--blk);color:#fff;border-radius:16px;padding:16px;margin:16px 0}
-#board .team big{font:clamp(30px,6vw,44px)/1 "Archivo Black",sans-serif;color:var(--gold)}
-#board .team .bar{margin-top:10px;height:14px}
-#board .team .bar i{background:var(--gold)}
-#lb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#lb li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 14px}
-#lb li.me{outline:3px solid var(--gold)}
-#lb .rk{font:24px "Archivo Black",sans-serif;text-align:center}
-#lb li:nth-child(1) .rk{color:var(--gold)}
-#lb .nm b{display:block;overflow-wrap:anywhere}
-#lb .pts{text-align:right}
-#lb .pts b{font:24px "Archivo Black",sans-serif;display:block;color:var(--grn)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--line)}
-.dot.on{background:var(--grn)}.dot.hit{background:var(--gold)}
-.rules{margin-top:16px}
-
-/* setup */
-#setup .card{max-width:440px;margin:0 auto;display:grid;gap:12px}
-#setup button{background:var(--grn);color:#fff}
-#err{color:#c42a31;font-weight:600;min-height:1.4em;margin:0}
-
-#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);background:var(--blk);color:#fff;border-radius:12px;padding:10px 16px;transition:transform .25s;z-index:9;max-width:calc(100vw - 32px);font-weight:600}
-#toast.on{transform:translate(-50%,0)}
+#hero{background:var(--blk);color:#fff;padding-top:max(28px,env(safe-area-inset-top,0px))}
+#hero .wrap{display:grid;gap:28px}
+@media(min-width:820px){#hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}}
+#hero h1{font-size:clamp(46px,9vw,92px)}
+#hero h1 span{color:var(--gold)}
+#hero p.lead{font-size:clamp(17px,2.2vw,21px);max-width:34ch;margin:16px 0 22px;color:#d9ddd9}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--grn);color:#fff;text-decoration:none;font-weight:700}
+.jump a.alt{background:var(--gold);color:#121212}
+.glass{display:flex;justify-content:center}
+.glass svg{width:min(360px,80vw);height:auto}
 </style>
 </head>
 <body>
@@ -117,228 +43,171 @@ h2.sub{margin-top:30px}
 <header id="hero" class="band">
  <div class="wrap">
   <div>
-   <div class="brand"><h1>Alpha <span>Fuel</span></h1><div class="who" id="who" hidden><span id="pname"></span><button id="switch">Switch</button></div></div>
-   <div class="nav" id="nav" hidden>
-    <button id="prev" aria-label="Previous day">‹</button><b id="dlabel">Today</b><button id="next" aria-label="Next day">›</button>
-   </div>
-   <p id="status"></p>
+   <h1>Alpha <span>Fuel</span></h1>
+   <p class="lead">Smoothies, homemade shakes and easy meals for athletes who need to eat more, with the calories and protein for each, plus where to buy it all for less.</p>
+   <div class="jump"><a href="#recipes">Recipes</a><a href="#buy" class="alt">Where to buy</a></div>
   </div>
-  <div class="ringbox" id="ringbox" hidden>
-   <div class="ring" id="ring"><div><big id="eaten">0</big><span id="left">kcal</span></div></div>
-   <div class="side">
-    <div><p><span>Protein</span><span id="ptxt">0 g</span></p><div class="bar"><i id="pfill"></i></div></div>
-    <div><p><span>This week</span><span id="wtxt">0 pts</span></p><div class="bar"><i id="wfill" style="background:var(--gold)"></i></div></div>
-   </div>
+  <div class="glass" aria-hidden="true">
+   <svg viewBox="0 0 360 330">
+    <ellipse cx="180" cy="312" rx="120" ry="12" fill="#000" opacity=".45"/>
+    <rect x="198" y="18" width="16" height="130" rx="8" transform="rotate(14 206 83)" fill="#0f7a3d"/>
+    <path d="M92 70h176l-20 228a14 14 0 0 1-14 13H126a14 14 0 0 1-14-13z" fill="#2a2a2a"/>
+    <path d="M100 104h160l-16 190a10 10 0 0 1-10 9H126a10 10 0 0 1-10-9z" fill="#c98a4b"/>
+    <path d="M100 104h160l-4 42H104z" fill="#e3a866"/>
+    <path d="M168 104h92l-16 190a10 10 0 0 1-10 9h-52z" fill="#000" opacity=".14"/>
+    <path d="M92 70h176l-3 26H95z" fill="#3a3a3a"/>
+    <path d="M120 112l8 180" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".22"/>
+    <circle cx="140" cy="62" r="30" fill="#f4e7cf"/><circle cx="185" cy="54" r="34" fill="#fff6e6"/><circle cx="228" cy="64" r="28" fill="#f4e7cf"/>
+    <circle cx="190" cy="30" r="16" fill="#e0b400"/><circle cx="184" cy="25" r="5" fill="#fff" opacity=".5"/>
+    <text x="180" y="226" text-anchor="middle" font-family="Archivo Black,Archivo,sans-serif" font-size="30" fill="#fff">745</text>
+    <text x="180" y="250" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#fff">kcal · 44 g protein</text>
+   </svg>
   </div>
  </div>
 </header>
 
-<section id="setup" class="band" hidden>
- <div class="card">
-  <h2>Join your team</h2>
-  <form id="codeForm" style="display:grid;gap:12px">
-   <div><label for="code">Team code (from your coach)</label><input id="code" autocomplete="off" autocapitalize="characters"></div>
-   <button>Continue</button>
-  </form>
-  <form id="nameForm" style="display:grid;gap:12px" hidden>
-   <div><label for="player">Your name</label><select id="player"></select></div>
-   <button>Start logging</button>
-  </form>
-  <p id="err"></p>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+#bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--blk);color:#fff;border-color:var(--blk)}
+#q{flex:1 1 200px;width:auto}
+#recipes h2{margin-bottom:6px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:18px}
+.rc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
+.rc .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.rc h3{font-size:21px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap;background:var(--soft)}
+.tag.Smoothie{background:#d7f0df;color:#0b4d27}.tag.Shake{background:#fbefc2;color:#5a4500}.tag.Meal{background:#262626;color:#fff}
+.nums{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.nums b{font:28px "Archivo Black",sans-serif;color:var(--grn)}
+.nums b.p{color:var(--ink)}
+.nums span{font-size:14px;color:var(--mute);margin-left:4px}
+.rc ul{margin:0;padding-left:18px;font-size:15px}
+.rc details summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.rc ol{margin:4px 0 0;padding-left:20px;font-size:15px}
+.rc ol li{margin-bottom:4px}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);grid-column:1/-1}
+.boost{margin-top:24px;background:var(--soft);border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.boost b{font-family:"Archivo Black",sans-serif;font-weight:400}
+</style>
+<nav id="bar" aria-label="Recipe filters">
+ <div class="wrap">
+  <div class="chips" id="types"></div>
+  <input id="q" type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes">
+ </div>
+</nav>
+<section id="recipes" class="band">
+ <div class="wrap">
+  <h2 id="rhead">All recipes</h2>
+  <p class="small" id="rcount"></p>
+  <div class="grid" id="grid"></div>
+  <div class="boost"><b>Need more?</b><span>+1 tbsp olive oil in a smoothie ≈ 120 kcal, you won't taste it</span><span>+2 tbsp peanut butter ≈ 190</span><span>+½ cup dry oats ≈ 150</span><span>Whole milk instead of water ≈ +150 a cup</span></div>
+  <p class="small" style="margin-top:14px">Calories and protein are about, worked out from typical labels. Brands and portions vary.</p>
  </div>
 </section>
 
-<nav id="tabs" role="tablist" hidden>
- <button role="tab" id="t-log" aria-selected="true">Log food</button>
- <button role="tab" id="t-board" aria-selected="false">Leaderboard</button>
-</nav>
-
-<main id="app" hidden>
- <div id="v-log">
-  <section id="today" class="band">
-   <div class="wrap">
-    <div class="lh"><h2 id="thead">Today</h2><span class="small" id="tsum"></span></div>
-    <div id="tlist"></div>
-   </div>
-  </section>
-  <section id="add" class="band">
-   <div class="wrap">
-    <h2>Add food</h2>
-    <div class="chips meal" id="meals"></div>
-    <form id="cf" class="custom">
-     <div class="n"><label for="c-n">Something else</label><input id="c-n" placeholder="e.g. Chicken burrito" autocomplete="off"></div>
-     <div><label for="c-k">kcal</label><input id="c-k" type="number" inputmode="numeric" min="0" max="5000"></div>
-     <div><label for="c-p">Protein g</label><input id="c-p" type="number" inputmode="numeric" min="0" max="400"></div>
-     <button>Add</button>
-    </form>
-    <div class="tools"><input id="search" type="search" placeholder="Search foods…" aria-label="Search foods"></div>
-    <div class="chips" id="cats"></div>
-    <div class="grid" id="foods"></div>
-    <h2 class="sub">Smoothies</h2>
-    <p class="small" style="margin:6px 0 0">Milk first, then everything else. Blend 45–60 seconds.</p>
-    <div class="sgrid" id="smooth"></div>
-    <p class="small" style="margin-top:16px">Numbers are typical values. Check labels when you can.</p>
-   </div>
-  </section>
- </div>
- <section id="board" class="band" hidden>
-  <div class="wrap">
-   <h2>This week</h2>
-   <div class="team"><span>Team goal-days hit</span><br><big id="teamv">0</big><span id="teamof"></span><div class="bar"><i id="teamfill"></i></div></div>
-   <ol id="lb"></ol>
-   <div class="rules small">
-    <p><b>How points work (Mon–Sun):</b> 1 point for logging that day, +2 for hitting your calorie goal, +1 for hitting your protein goal. Max 4 a day. Streak = days in a row at your calorie goal.</p>
-    <p><span class="dot on"></span>logged today <span class="dot hit" style="margin-left:12px"></span>hit goal today</p>
-   </div>
+<style>
+#buy{background:var(--blk);color:#fff}
+#buy .intro{max-width:62ch;color:#d9ddd9;margin:10px 0 22px}
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin-bottom:28px}
+.tips div{background:#1c1c1c;border-radius:14px;padding:14px}
+.tips b{display:block;color:var(--gold);font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px;margin-bottom:4px}
+.items{display:grid;gap:10px}
+.it{background:#1c1c1c;border-radius:14px;padding:14px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.it{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.it h3{font:700 18px/1.25 Archivo,sans-serif}
+.it p{margin:2px 0 0;color:#c9cec9;font-size:15px}
+.it p em{font-style:normal;color:var(--gold);font-weight:700}
+.stores{display:flex;flex-wrap:wrap;gap:6px}
+.stores a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:#2b2b2b;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.stores a:hover{background:var(--grn)}
+footer{padding:24px max(5vw,16px) max(24px,env(safe-area-inset-bottom,0px));text-align:center}
+</style>
+<section id="buy" class="band">
+ <div class="wrap">
+  <h2>Where to buy it for less</h2>
+  <p class="intro">Most of these recipes come from the same 15 staples. Buy them big, buy the store brand, and one grocery run covers a couple of weeks of shakes and meals. Each button searches that store, so you'll see today's price.</p>
+  <div class="tips">
+   <div><b>Buy the big size</b>The 5 lb protein tub, the 40 oz peanut butter, the giant oats canister. The cost per serving drops a lot.</div>
+   <div><b>Go store brand</b>Kirkland, Great Value and Good &amp; Gather oats, milk, peanut butter and frozen fruit are basically the same food for less.</div>
+   <div><b>Frozen beats fresh</b>Frozen fruit is cheaper, doesn't go bad, and makes smoothies thick without ice.</div>
+   <div><b>Check the unit price</b>The small tag on the shelf shows price per ounce. Compare that, not the sticker price.</div>
   </div>
- </section>
-</main>
-
-<div id="toast" role="status" aria-live="polite"></div>
+  <div class="items" id="items"></div>
+ </div>
+</section>
+<footer class="small">Alpha Fuel · Alpha Army</footer>
 
 <script>
 {
-// ====== SETUP: paste your Apps Script web app URL here ======
-const API = 'PASTE_YOUR_WEB_APP_URL_HERE';
-// ============================================================
-
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const fmt=n=>Math.round(n).toLocaleString();
-const num=(v,max)=>{const n=Math.round(Number(v));return isFinite(n)&&n>=0?Math.min(n,max):0};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blend=['Pour the milk or liquid in first.','Add everything else.','Blend 45–60 seconds until smooth.'];
+const shake=['Let the ice cream soften 5 minutes.','Add milk first, then everything else.','Blend 20–30 seconds. Short, so it stays thick.'];
+const R=[
+// Smoothies
+['Smoothie','PB banana classic',730,45,3,['1 cup whole milk','1 banana','2 tbsp peanut butter','1 scoop vanilla whey','½ cup dry oats'],blend],
+['Smoothie','Chocolate PB oat',760,49,3,['1½ cups whole milk','1 scoop chocolate whey','2 tbsp peanut butter','½ cup dry oats','1 tbsp honey','1 tbsp cocoa powder'],blend],
+['Smoothie','Oatmeal cookie',775,31,3,['1 cup whole milk','½ cup dry oats','½ cup full-fat Greek yogurt','2 tbsp almond butter','¼ cup raisins','1 tbsp maple syrup','Pinch of cinnamon'],blend],
+['Smoothie','Berry Greek yogurt',630,31,3,['1 cup full-fat Greek yogurt','1 cup frozen mixed berries','1 cup whole milk','2 tbsp honey','1 tbsp chia seeds'],blend],
+['Smoothie','Tropical',670,30,3,['½ cup canned coconut milk','1 cup frozen mango','1 banana','1 scoop vanilla whey','1 cup orange juice'],blend],
+['Smoothie','Mocha almond',655,40,3,['1 cup cold brew coffee','1 cup whole milk','1 scoop chocolate whey','2 tbsp almond butter','1 banana','1 tbsp honey'],blend],
+['Smoothie','Strawberry cheesecake',605,36,3,['1 cup cottage cheese 4%','1 cup frozen strawberries','1 cup whole milk','2 graham cracker sheets','1 tbsp honey'],blend],
+['Smoothie','Sneaky green',580,35,3,['½ avocado','1 cup spinach','1 banana','1 cup whole milk','1 scoop vanilla whey','1 tbsp honey'],blend],
+// Shakes
+['Shake','Chocolate peanut butter',745,44,4,['1 cup chocolate ice cream','1 cup whole milk','2 tbsp peanut butter','1 scoop chocolate whey'],shake],
+['Shake','Cookies and cream',750,39,4,['1 cup vanilla ice cream','1 cup whole milk','4 chocolate sandwich cookies','1 scoop vanilla whey'],shake],
+['Shake','Banana malt',740,40,4,['1 cup vanilla ice cream','1 banana','1 cup whole milk','2 tbsp malted milk powder','1 scoop vanilla whey'],shake],
+['Shake','Classic vanilla protein',540,37,3,['1 cup vanilla ice cream','1 cup whole milk','1 scoop vanilla whey','½ tsp vanilla extract (optional)'],shake],
+['Shake','Strawberry',560,23,4,['1 cup strawberry ice cream','1 cup frozen strawberries','1 cup whole milk','½ cup full-fat Greek yogurt'],shake],
+['Shake','Mocha',560,37,4,['1 cup chocolate ice cream','½ cup cold brew coffee','1 cup whole milk','1 scoop chocolate whey'],shake],
+// Meals
+['Meal','Overnight PB oats',935,36,5,['1 cup dry oats','1 cup whole milk','½ cup full-fat Greek yogurt','2 tbsp peanut butter','1 banana, sliced','1 tbsp honey'],['Stir oats, milk, yogurt and honey in a jar or container.','Swirl in the peanut butter.','Refrigerate overnight. Top with banana in the morning. Eat cold or microwave 1–2 minutes.']],
+['Meal','Breakfast burrito',660,39,10,['1 large flour tortilla','3 eggs','1 oz shredded cheddar (¼ cup)','½ cup black beans, drained','Salsa'],['Scramble the eggs in a pan over medium heat.','Warm the beans in the microwave.','Fill the tortilla with eggs, beans, cheese and salsa, then roll it up.','Make 5 at once, wrap in foil and freeze. Microwave 2 minutes from frozen.']],
+['Meal','Chicken rice bowl',900,48,20,['6 oz boneless chicken thighs','1½ cups cooked rice','½ avocado','1 tbsp olive oil','Salsa, salt, garlic powder'],['Season the chicken with salt and garlic powder.','Cook in the oil over medium-high, 5–6 minutes per side, until cooked through.','Slice and serve over rice with avocado and salsa.']],
+['Meal','One-pot beef pasta',1000,50,25,['Makes 4: 1 lb pasta','1½ lb ground beef 80/20','24 oz jar marinara','1 cup shredded mozzarella'],['Brown the beef in a big pot, 8 minutes. Keep the fat.','Add the marinara and 4 cups of water. Bring to a boil.','Add the pasta and simmer, stirring, until tender and most of the liquid is gone (10–12 minutes).','Top with mozzarella and cover until it melts. Numbers are per serving (¼ of the pot).']],
+['Meal','Tuna melt bagel',705,47,8,['1 large bagel','1 can tuna in oil, drained','1 tbsp mayo','1 slice cheddar (1 oz)'],['Mix the tuna and mayo.','Spread on both bagel halves and top with cheese.','Toast or broil 3–4 minutes until the cheese melts.']],
+['Meal','Loaded chicken quesadilla',1150,71,10,['2 large flour tortillas','1 cup shredded cheese','4 oz cooked or rotisserie chicken','2 tbsp sour cream'],['Lay a tortilla in a dry pan over medium heat.','Add half the cheese, the chicken, the rest of the cheese, then the second tortilla.','Cook 2–3 minutes per side until crispy. Serve with sour cream.']],
+['Meal','Egg fried rice with ham',900,47,12,['2 cups cooked rice (day-old is best)','3 eggs','4 oz diced ham','½ cup frozen peas and carrots','1 tbsp oil','1 tbsp soy sauce'],['Heat the oil in a pan over high heat and cook the ham and veggies 2 minutes.','Push to the side, scramble the eggs in the empty space.','Add the rice and soy sauce and stir-fry 3–4 minutes.']],
+['Meal','Greek yogurt parfait',690,30,3,['1 cup full-fat Greek yogurt','½ cup granola','½ cup berries','1 tbsp honey','2 tbsp sliced almonds'],['Layer yogurt, granola and berries in a bowl or jar.','Drizzle with honey and top with almonds.']]
+].map((r,i)=>({i,t:r[0],n:r[1],k:r[2],p:r[3],m:r[4],g:r[5],s:r[6]}));
 
-const F=[
-['Protein','Eggs','3 large',215,19],['Protein','Chicken thigh','6 oz cooked',350,40],['Protein','Ground beef 80/20','6 oz cooked',460,40],['Protein','Salmon','6 oz cooked',350,38],['Protein','Tuna in oil','1 can, drained',200,29],['Protein','Beef jerky','2 oz',160,18],['Protein','Bacon','3 slices',140,10],['Protein','Whey protein','1 scoop',120,24],
-['Carbs','White rice','1 cup cooked',205,4],['Carbs','Pasta','2 cups cooked',400,15],['Carbs','Oats','1 cup dry',300,10],['Carbs','Bagel','1 large',300,11],['Carbs','Granola','½ cup',300,7],['Carbs','Flour tortilla','1 large',210,6],['Carbs','Sweet potato','1 large',160,4],['Carbs','Banana','1 large',120,1],['Carbs','Raisins','¼ cup',120,1],
-['Fats & nuts','Peanut butter','2 tbsp',190,7],['Fats & nuts','Almond butter','2 tbsp',195,7],['Fats & nuts','Mixed nuts','¼ cup',200,6],['Fats & nuts','Trail mix','½ cup',350,10],['Fats & nuts','Avocado','1 whole',240,3],['Fats & nuts','Olive oil','1 tbsp',120,0],['Fats & nuts','Dark chocolate','1 oz',170,2],
-['Dairy','Whole milk','1 cup',150,8],['Dairy','Greek yogurt, full-fat','1 cup',220,20],['Dairy','Cottage cheese 4%','1 cup',220,25],['Dairy','Cheddar cheese','2 oz',230,14],['Dairy','Chocolate milk','16 oz',400,16],['Dairy','Ice cream','1 cup',270,5],
-['Meals & snacks','PB&J sandwich','1 sandwich',400,14],['Meals & snacks','Cheese pizza','1 large slice',285,12],['Meals & snacks','Granola bar','1 bar',190,4],['Meals & snacks','Hummus','¼ cup',105,5],['Meals & snacks','Orange juice','12 oz',165,2],['Meals & snacks','Honey','1 tbsp',65,0]
-].map((r,i)=>({id:i,c:r[0],n:r[1],s:r[2],k:r[3],p:r[4]}));
-const SM=[
-['PB banana classic',730,45,['1 cup whole milk','1 banana','2 tbsp peanut butter','1 scoop vanilla whey','½ cup dry oats']],
-['Chocolate PB oat',760,49,['1½ cups whole milk','1 scoop chocolate whey','2 tbsp peanut butter','½ cup dry oats','1 tbsp honey','1 tbsp cocoa']],
-['Oatmeal cookie',775,31,['1 cup whole milk','½ cup dry oats','½ cup full-fat Greek yogurt','2 tbsp almond butter','¼ cup raisins','1 tbsp maple syrup, cinnamon']],
-['Berry Greek yogurt',630,31,['1 cup full-fat Greek yogurt','1 cup frozen berries','1 cup whole milk','2 tbsp honey','1 tbsp chia seeds']],
-['Tropical',670,30,['½ cup canned coconut milk','1 cup frozen mango','1 banana','1 scoop vanilla whey','1 cup orange juice']],
-['Mocha almond',655,40,['1 cup cold brew','1 cup whole milk','1 scoop chocolate whey','2 tbsp almond butter','1 banana','1 tbsp honey']],
-['Strawberry cheesecake',605,36,['1 cup cottage cheese 4%','1 cup frozen strawberries','1 cup whole milk','2 graham crackers','1 tbsp honey']],
-['Sneaky green',580,35,['½ avocado','1 cup spinach','1 banana','1 cup whole milk','1 scoop vanilla whey','1 tbsp honey']]
+const TYPES=[['All','All recipes'],['Smoothie','Smoothies'],['Shake','Homemade shakes'],['Meal','Easy meals']];
+let type='All',q='';
+const label=t=>TYPES.find(x=>x[0]===t)[1];
+function render(){
+ $('#types').innerHTML=TYPES.map(([v,l])=>`<button data-t="${v}" aria-pressed="${v===type}">${l==='All recipes'?'All':l}</button>`).join('');
+ const s=q.trim().toLowerCase(),L=R.filter(r=>(type==='All'||r.t===type)&&(!s||(r.n+' '+r.g.join(' ')).toLowerCase().includes(s)));
+ $('#rhead').textContent=label(type);
+ $('#rcount').textContent=L.length+' recipe'+(L.length===1?'':'s')+(s?' matching “'+q.trim()+'”':'');
+ $('#grid').innerHTML=L.length?L.map(r=>`<article class="rc"><div class="top"><h3>${esc(r.n)}</h3><span class="tag ${r.t}">${r.t==='Shake'?'Shake':r.t}</span></div><div class="nums"><div><b>${r.k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${r.p}</b><span>g protein</span></div><div class="small">${r.m} min</div></div><ul>${r.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><details><summary>How to make it</summary><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details></article>`).join(''):'<div class="empty">No recipes match that. Try “peanut butter” or “chicken”.</div>';
+}
+render();
+$('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;render()});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+
+const S={Costco:'https://www.costco.com/CatalogSearch?keyword=',Walmart:'https://www.walmart.com/search?q=',Target:'https://www.target.com/s?searchTerm=',Amazon:'https://www.amazon.com/s?k='};
+const I=[
+['Whey protein','Buy the 5 lb tub, not the 2 lb. Look for an "NSF Certified for Sport" or "Informed Sport" seal, which means it’s tested for banned substances.','whey protein 5 lb',['Costco','Walmart','Amazon']],
+['Peanut butter','Store-brand 40 oz jar or a 2-pack. Same peanuts.','peanut butter 40 oz',['Costco','Walmart','Target']],
+['Rolled oats','The biggest canister of store-brand old-fashioned oats. One of the cheapest calories in the store.','old fashioned oats',['Costco','Walmart','Target']],
+['Whole milk','Gallons, store brand. Two gallons a week is normal for someone trying to gain.','whole milk gallon',['Costco','Walmart','Target']],
+['Frozen fruit','Big bags of frozen berries, mango, strawberries.','frozen fruit',['Costco','Walmart','Target']],
+['Bananas','Buy a big bunch. Freeze the ripe ones for smoothies.','bananas',['Costco','Walmart','Target']],
+['Greek yogurt','The 32 oz tub, full-fat, store brand, not the single cups.','greek yogurt 32 oz whole milk',['Costco','Walmart','Target']],
+['Ice cream','Half-gallon or 1.5 quart tubs for shakes.','ice cream',['Walmart','Target']],
+['Eggs','5-dozen or 2.5-dozen packs.','eggs',['Costco','Walmart','Target']],
+['Chicken thighs','Family packs of boneless thighs. Cheaper than breasts and harder to dry out. Rotisserie chicken is a great shortcut.','boneless chicken thighs',['Costco','Walmart','Target']],
+['Ground beef 80/20','Big packs. Split into 1 lb bags and freeze.','ground beef 80/20',['Costco','Walmart','Target']],
+['Rice','A 10–25 lb bag of white rice lasts months.','white rice 20 lb',['Costco','Walmart','Amazon']],
+['Pasta and marinara','Multi-packs of store-brand pasta and big jars of sauce.','pasta',['Costco','Walmart','Target']],
+['Flour tortillas','Large burrito-size, big packs.','flour tortillas burrito',['Costco','Walmart','Target']],
+['Shredded cheese','2–5 lb bags. It freezes fine.','shredded cheese',['Costco','Walmart','Target']],
+['Canned tuna in oil','Multi-packs.','tuna in oil',['Costco','Walmart','Amazon']]
 ];
-const MEALS=['Breakfast','Lunch','Dinner','Snack','Shake'];
-const CATS=['All','Protein','Carbs','Fats & nuts','Dairy','Meals & snacks'];
-
-let cfg={};try{cfg=JSON.parse(localStorage.getItem('alphafuel')||'{}')||{}}catch(e){}
-const saveCfg=()=>{try{localStorage.setItem('alphafuel',JSON.stringify(cfg))}catch(e){}};
-let cur=ds(new Date()),meal=autoMeal(),cat='All',q='',S={items:[],goal:{k:3000,p:150}},B=null,loading=0;
-function autoMeal(){const h=new Date().getHours()+new Date().getMinutes()/60;return h<10.5?'Breakfast':h<14.5?'Lunch':h<17?'Snack':h<21?'Dinner':'Snack'}
-
-const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
-const status=t=>{$('#status').textContent=t};
-
-async function call(body){
- if(!/^https:\/\/script\.google\.com\//.test(API))throw new Error('setup');
- const r=await fetch(API,{method:'POST',body:JSON.stringify({...body,code:cfg.code})});
- const j=await r.json();if(!j.ok)throw new Error(j.error||'fail');return j;
-}
-
-// ----- setup flow -----
-function showSetup(){
- ['#who','#nav','#ringbox','#tabs','#app'].forEach(s=>$(s).hidden=true);$('#setup').hidden=false;
- $('#codeForm').hidden=false;$('#nameForm').hidden=true;$('#code').value=cfg.code||'';
- if(!/^https:\/\/script\.google\.com\//.test(API))$('#err').textContent='Coach: paste your Apps Script URL into index.html first.';
-}
-$('#codeForm').addEventListener('submit',async e=>{e.preventDefault();const c=$('#code').value.trim();if(!c)return;
- cfg.code=c;$('#err').textContent='Checking…';
- try{const j=await call({action:'roster'});$('#err').textContent='';
-  if(!j.roster.length){$('#err').textContent='Your coach hasn’t added the roster yet.';return}
-  $('#player').innerHTML='<option value="">Choose your name</option>'+j.roster.map(n=>`<option>${esc(n)}</option>`).join('');
-  $('#codeForm').hidden=true;$('#nameForm').hidden=false;$('#player').focus();
- }catch(err){$('#err').textContent=err.message==='code'?'That team code didn’t work. Check with your coach.':'Couldn’t reach the team server. Try again.'}});
-$('#nameForm').addEventListener('submit',e=>{e.preventDefault();const p=$('#player').value;if(!p)return;cfg.player=p;saveCfg();start()});
-$('#switch').addEventListener('click',()=>{delete cfg.player;saveCfg();showSetup()});
-
-// ----- app -----
-function start(){
- $('#setup').hidden=true;['#who','#nav','#ringbox','#tabs','#app'].forEach(s=>$(s).hidden=false);
- $('#pname').textContent=cfg.player;
- try{const c=JSON.parse(localStorage.getItem('alphafuel-cache')||'null');if(c&&c.player===cfg.player&&c.date===cur){S=c.S;B=c.B}}catch(e){}
- renderAll();load();
-}
-async function load(){
- const my=++loading;status('Updating…');
- try{const j=await call({action:'get',player:cfg.player,date:cur});if(my!==loading)return;
-  S={items:(j.mine&&j.mine.items)||[],goal:(j.mine&&j.mine.goal)||S.goal};B={board:j.board,team:j.team};
-  try{localStorage.setItem('alphafuel-cache',JSON.stringify({player:cfg.player,date:cur,S,B}))}catch(e){}
-  status('Updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));renderAll();
- }catch(err){if(my!==loading)return;
-  if(err.message==='code'||err.message==='player'){status('');showSetup();$('#err').textContent='Please sign in again.';return}
-  status('Offline. Tap a day or switch tabs to retry.')}
-}
-function hero(){
- const t=S.items.reduce((a,x)=>(a.k+=x.k,a.p+=x.p,a),{k:0,p:0}),G=S.goal;
- const diff=Math.round((pd(ds(new Date()))-pd(cur))/864e5);
- const lab=diff===0?'Today':diff===1?'Yesterday':pd(cur).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
- $('#dlabel').textContent=lab;$('#thead').textContent=lab;
- $('#next').disabled=diff<=0;$('#prev').disabled=diff>=6;
- $('#ring').style.setProperty('--p',Math.min(100,t.k/G.k*100)+'%');
- $('#eaten').textContent=fmt(t.k);
- $('#left').textContent=t.k>=G.k?'Goal hit':fmt(G.k-t.k)+' to go';
- $('#ptxt').textContent=fmt(t.p)+' / '+fmt(G.p)+' g';$('#pfill').style.width=Math.min(100,G.p?t.p/G.p*100:0)+'%';
- const me=B&&B.board.find(x=>x.name===cfg.player),days=B?B.team.days:7;
- $('#wtxt').textContent=(me?me.pts:0)+' pts'+(me&&me.streak?' · '+me.streak+'-day streak':'');
- $('#wfill').style.width=Math.min(100,me?me.pts/(days*4)*100:0)+'%';
- $('#tsum').textContent=S.items.length?fmt(t.k)+' kcal · '+fmt(t.p)+' g protein':'';
-}
-function list(){
- $('#tlist').innerHTML=S.items.length?'<ul>'+S.items.map(x=>`<li class="${x.pending?'pending':''}"><div><b>${esc(x.w)}</b><span class="small">${esc(x.m)} · ${fmt(x.p)} g protein</span></div><div class="k">${fmt(x.k)}</div><button class="x" data-del="${esc(x.id)}" aria-label="Remove ${esc(x.w)}" ${x.pending?'disabled':''}>Remove</button></li>`).join('')+'</ul>':'<div class="empty">Nothing logged yet. Pick a meal below and tap a food.</div>';
-}
-function lib(){
- $('#meals').innerHTML=MEALS.map(m=>`<button data-meal="${m}" aria-pressed="${m===meal}">${m}</button>`).join('');
- $('#cats').innerHTML=CATS.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
- const s=q.trim().toLowerCase(),L=F.filter(f=>(cat==='All'||f.c===cat)&&(!s||(f.n+' '+f.s).toLowerCase().includes(s)));
- $('#foods').innerHTML=L.length?L.map(f=>`<div class="food"><div><h3>${esc(f.n)}</h3><span class="small">${esc(f.s)}</span></div><div class="m"><strong>${f.k}</strong><span>kcal</span><span class="small">${f.p} g protein</span></div><button data-food="${f.id}">Add</button></div>`).join(''):'<div class="empty" style="grid-column:1/-1">No match. Use “Something else” above.</div>';
-}
-function smooth(){
- $('#smooth').innerHTML=SM.map((x,i)=>`<div class="sm"><h3>${esc(x[0])}</h3><div class="m"><strong>${x[1]}</strong> kcal · ${x[2]} g protein</div><ul>${x[3].map(g=>`<li>${esc(g)}</li>`).join('')}</ul><button data-sm="${i}">Log it</button></div>`).join('');
-}
-function board(){
- if(!B){$('#lb').innerHTML='<li><span></span><span class="small">Loading…</span><span></span></li>';return}
- const T=B.team;$('#teamv').textContent=T.hit;$('#teamof').textContent=' of '+T.possible+' possible';$('#teamfill').style.width=(T.possible?T.hit/T.possible*100:0)+'%';
- let rank=0,prev=null;
- $('#lb').innerHTML=B.board.map((x,i)=>{if(x.pts!==prev){rank=i+1;prev=x.pts}return `<li class="${x.name===cfg.player?'me':''}"><span class="rk">${rank}</span><span class="nm"><b>${esc(x.name)}</b><span class="small"><span class="dot ${x.todayHit?'hit':x.today?'on':''}"></span>${x.hit} goal day${x.hit===1?'':'s'}${x.streak?' · '+x.streak+'-day streak':''}</span></span><span class="pts"><b>${x.pts}</b><span class="small">pts</span></span></li>`}).join('');
-}
-function renderAll(){hero();list();lib();board()}
-smooth();
-
-async function add(w,k,p){
- const it={id:uid(),m:meal,w,k,p,pending:true};S.items.push(it);hero();list();toast('Added '+w);
- try{await call({action:'add',player:cfg.player,date:cur,meal,what:w,kcal:k,protein:p,id:it.id});it.pending=false;list();load()}
- catch(err){S.items=S.items.filter(x=>x!==it);hero();list();toast('Didn’t save. Check your connection and try again.')}
-}
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.meal){meal=b.dataset.meal;lib();return}
- if(b.dataset.cat){cat=b.dataset.cat;lib();return}
- if(b.dataset.food){const f=F[+b.dataset.food];add(f.n+' ('+f.s+')',f.k,f.p);return}
- if(b.dataset.sm){const x=SM[+b.dataset.sm];meal='Shake';lib();add(x[0]+' smoothie',x[1],x[2]);return}
- if(b.dataset.del){const id=b.dataset.del,it=S.items.find(x=>x.id===id);if(!it)return;S.items=S.items.filter(x=>x!==it);hero();list();
-  call({action:'del',player:cfg.player,id}).then(()=>{toast('Removed');load()}).catch(()=>{S.items.push(it);hero();list();toast('Couldn’t remove. Try again.')})}
-});
-$('#cf').addEventListener('submit',e=>{e.preventDefault();const w=$('#c-n').value.trim(),k=num($('#c-k').value,5000);if(!w||!k){(w?$('#c-k'):$('#c-n')).focus();return}add(w,k,num($('#c-p').value,400));e.target.reset()});
-$('#search').addEventListener('input',e=>{q=e.target.value;lib()});
-const shift=n=>{const d=pd(cur);d.setDate(d.getDate()+n);cur=ds(d);S={items:[],goal:S.goal};renderAll();load()};
-$('#prev').addEventListener('click',()=>shift(-1));
-$('#next').addEventListener('click',()=>shift(1));
-const tab=v=>{$('#t-log').setAttribute('aria-selected',v==='log');$('#t-board').setAttribute('aria-selected',v==='board');$('#v-log').hidden=v!=='log';$('#board').hidden=v!=='board';if(v==='board')load()};
-$('#t-log').addEventListener('click',()=>tab('log'));
-$('#t-board').addEventListener('click',()=>tab('board'));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.player){if(cur!==ds(new Date())&&Math.round((pd(ds(new Date()))-pd(cur))/864e5)===1&&!S.items.length)cur=ds(new Date());meal=autoMeal();load()}});
-
-if(cfg.code&&cfg.player)start();else showSetup();
+$('#items').innerHTML=I.map(([n,tip,qs,st])=>`<div class="it"><div><h3>${esc(n)}</h3><p>${esc(tip)}</p></div><div class="stores">${st.map(x=>`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div></div>`).join('');
 }
 </script>
 </body>
