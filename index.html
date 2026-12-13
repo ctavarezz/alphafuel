@@ -234,7 +234,7 @@ const GO=[
 ['Bagel + peanut butter','1 bagel, 2 tbsp PB',490,18,'Make it before you leave. Holds up all day.',0],
 ['PB&J sandwich','1 sandwich',400,14,'Make 3 at once on Sunday and bag them.',0],
 ['Beef jerky','2 oz',160,18,'Lots of protein, no fridge needed.',0],
-['Boost Very High Calorie','8 oz bottle',530,22,'The most calories in the smallest drink. No fridge needed until opened.',0,'boost very high calorie',['Walmart','Target','Amazon'],['Walmart','about $59',24,59.33]],
+['Boost Plus','8 oz bottle',360,14,'Made for gaining weight. On Amazon, pick Subscribe & Save: you save 5% on the first order and up to 15% on repeat deliveries, and you can skip or cancel anytime.',0,'boost plus',[['Amazon','https://www.amazon.com/dp/B0CZVNNHWD']],['Amazon','about $36',24,35.77]],
 ['Ensure Plus','8 oz bottle',350,16,'Made for gaining weight. Vanilla has a little less protein (13 g).',0,'ensure plus',['Costco','Walmart','Target'],['Walmart','about $44',24,43.99]],
 ['Mini muffin bites','1 pouch (4 muffins)',190,2,'Kirkland Signature at Costco comes 20 pouches to a box. Entenmann’s Little Bites are the same idea anywhere.',0,'mini muffin bites',['Costco','Walmart','Target'],['Costco','$7.99–$9.99',20,8.6]],
 ['Uncrustables (Costco size)','1 sandwich, 2.8 oz',330,10,'Grab one from the freezer on the way out and it thaws in your bag. Don’t microwave or refreeze it. The regular 2 oz size at other stores is 210 kcal and 6 g protein.',0,'uncrustables peanut butter grape',['Costco','Walmart','Target'],['Costco','$12.99–$13.99',18,13.89]],
@@ -246,15 +246,15 @@ const GO=[
 ['Mixed nuts','¼ cup',200,6,'The most calories for the space in your bag.',0]
 ];
 const COMBO=[
-['The bag stash',['½ cup trail mix','2 oz beef jerky','1 Boost Very High Calorie'],1040,50],
-['Before school',['1 Boost Very High Calorie','2 pouches mini muffin bites'],910,26],
+['The bag stash',['½ cup trail mix','2 oz beef jerky','1 Boost Plus'],870,42],
+['Before school',['1 Boost Plus','2 pouches mini muffin bites'],740,18],
 ['Gas station stop',['16 oz chocolate milk','1 sleeve peanut butter crackers','1 banana'],720,21],
 ['After practice',['Bagel with 2 tbsp peanut butter','16 oz chocolate milk'],890,34],
 ['Long tournament day',['2 PB&J sandwiches','½ cup trail mix','2 granola bars'],1530,46]
 ];
 const each=v=>v<1?Math.round(v*100)+'¢':'$'+v.toFixed(2);
 const priceLine=(k,pr)=>pr?`<p class="price"><b>${esc(pr[1])}</b> for ${pr[2]} at ${esc(pr[0])}<br>About ${each(pr[3]/pr[2])} each · ${(k*pr[2]).toLocaleString()} kcal per box · ${Math.round(k*pr[2]/pr[3])} kcal per $1</p>`:'';
-renderGo=()=>{const f=type==='Go'?q.trim().toLowerCase():'';const L=GO.filter(r=>!f||(r[0]+' '+r[4]).toLowerCase().includes(f));$('#gogrid').innerHTML=L.length?L.map(([n,sz,k,p,tip,c,qs,st,pr])=>`<div class="gi"><h3>${esc(n)}${c?'<span class="cold">Keep cold</span>':''}</h3><span class="small">${esc(sz)}</span><div class="nums"><div><b>${k}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><p>${esc(tip)}</p>${priceLine(k,pr)}${qs?`<div class="gst">${st.map(x=>`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div>`:''}</div>`).join(''):'<div class="empty">No snacks match that.</div>'};renderGo();
+renderGo=()=>{const f=type==='Go'?q.trim().toLowerCase():'';const L=GO.filter(r=>!f||(r[0]+' '+r[4]).toLowerCase().includes(f));$('#gogrid').innerHTML=L.length?L.map(([n,sz,k,p,tip,c,qs,st,pr])=>`<div class="gi"><h3>${esc(n)}${c?'<span class="cold">Keep cold</span>':''}</h3><span class="small">${esc(sz)}</span><div class="nums"><div><b>${k}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><p>${esc(tip)}</p>${priceLine(k,pr)}${qs?`<div class="gst">${st.map(x=>Array.isArray(x)?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div>`:''}</div>`).join(''):'<div class="empty">No snacks match that.</div>'};renderGo();
 $('#combos').innerHTML=COMBO.map(([n,items,k,p])=>`<div class="cb"><h3>${esc(n)}</h3><div class="nums"><div><b>${k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 const I=[
 ['Whey protein','Buy the 5 lb tub, not the 2 lb. Look for an "NSF Certified for Sport" or "Informed Sport" seal, which means it’s tested for banned substances.','whey protein 5 lb',['Costco','Walmart','Amazon']],
@@ -274,7 +274,7 @@ const I=[
 ['Shredded cheese','2–5 lb bags. It freezes fine.','shredded cheese',['Costco','Walmart','Target']],
 ['Canned tuna in oil','Multi-packs.','tuna in oil',['Costco','Walmart','Amazon']]
 ];
-$('#items').innerHTML=I.map(([n,tip,qs,st])=>`<div class="it"><div><h3>${esc(n)}</h3><p>${esc(tip)}</p></div><div class="stores">${st.map(x=>`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div></div>`).join('');
+$('#items').innerHTML=I.map(([n,tip,qs,st])=>`<div class="it"><div><h3>${esc(n)}</h3><p>${esc(tip)}</p></div><div class="stores">${st.map(x=>Array.isArray(x)?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div></div>`).join('');
 }
 </script>
 </body>
