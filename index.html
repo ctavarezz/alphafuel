@@ -121,6 +121,8 @@ input{min-height:44px;border-radius:10px;border:2px solid var(--line);background
 .cb h3{font-size:20px}
 .cb .nums b{color:var(--gold)}.cb .nums b.p{color:#fff}.cb .nums span{color:#c9cec9}
 .cb ul{margin:0;padding-left:18px;font-size:15px;color:#e6e8e6}
+.gi p.price{color:var(--ink);background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4}
+.gi p.price b{color:var(--grn);font-size:16px}
 .gst{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .gst a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:8px;background:var(--soft);font-weight:600;font-size:13px;text-decoration:none}
 .gst a:hover{background:var(--grn);color:#fff}
@@ -133,7 +135,7 @@ input{min-height:44px;border-radius:10px;border:2px solid var(--line);background
   <div class="ggrid" id="gogrid"></div>
   <h2 style="font-size:clamp(22px,3vw,30px);margin-top:30px">Grab-and-go combos</h2>
   <div class="combos" id="combos"></div>
-  <p class="small" style="margin-top:14px">Calories and protein are about. Labels vary by brand and size. <span class="cold">Keep cold</span> means a cooler or eat within a couple of hours.</p>
+  <p class="small" style="margin-top:14px">Calories and protein are about. Labels vary by brand and size. <span class="cold">Keep cold</span> means a cooler or eat within a couple of hours. Prices were checked in December 2026 and change by store and week, so tap a store button for today’s price.</p>
  </div>
 </section>
 
@@ -227,10 +229,10 @@ const GO=[
 ['Bagel + peanut butter','1 bagel, 2 tbsp PB',490,18,'Make it before you leave. Holds up all day.',0],
 ['PB&J sandwich','1 sandwich',400,14,'Make 3 at once on Sunday and bag them.',0],
 ['Beef jerky','2 oz',160,18,'Lots of protein, no fridge needed.',0],
-['Boost Very High Calorie','8 oz bottle',530,22,'The most calories in the smallest drink. No fridge needed until opened.',0,'boost very high calorie',['Walmart','Target','Amazon']],
-['Ensure Plus','8 oz bottle',350,16,'Made for gaining weight. Vanilla has a little less protein (13 g).',0,'ensure plus',['Costco','Walmart','Target']],
-['Core Power Elite','14 oz bottle',230,42,'Not as many calories, but the most protein. Shelf-stable, so it can ride in your bag.',0,'core power elite 42g',['Costco','Walmart','Target']],
-['Mini muffin bites','1 pouch (4 muffins)',190,2,'Kirkland Signature at Costco comes 20 pouches to a box. Entenmann’s Little Bites are the same idea anywhere.',0,'mini muffin bites',['Costco','Walmart','Target']],
+['Boost Very High Calorie','8 oz bottle',530,22,'The most calories in the smallest drink. No fridge needed until opened.',0,'boost very high calorie',['Walmart','Target','Amazon'],['Walmart','about $59',24,59.33]],
+['Ensure Plus','8 oz bottle',350,16,'Made for gaining weight. Vanilla has a little less protein (13 g).',0,'ensure plus',['Costco','Walmart','Target'],['Walmart','about $44',24,43.99]],
+['Core Power Elite','14 oz bottle',230,42,'Not as many calories, but the most protein. Shelf-stable, so it can ride in your bag.',0,'core power elite 42g',['Costco','Walmart','Target'],['Sam’s Club','about $42',10,42.48]],
+['Mini muffin bites','1 pouch (4 muffins)',190,2,'Kirkland Signature at Costco comes 20 pouches to a box. Entenmann’s Little Bites are the same idea anywhere.',0,'mini muffin bites',['Costco','Walmart','Target'],['Costco','$7.99–$9.99',20,8.6]],
 ['Banana + peanut butter pack','1 banana, 1 squeeze pack',310,8,'Single-serve squeeze packs fit in any pocket.',0],
 ['Granola bars','2 bars',380,8,'Pick ones with at least 200 kcal each.',0],
 ['Peanut butter crackers','1 sleeve (6)',200,4,'Cheap, sturdy, and every vending machine has them.',0],
@@ -245,7 +247,9 @@ const COMBO=[
 ['After practice',['Bagel with 2 tbsp peanut butter','16 oz chocolate milk'],890,34],
 ['Long tournament day',['2 PB&J sandwiches','½ cup trail mix','2 granola bars'],1530,46]
 ];
-$('#gogrid').innerHTML=GO.map(([n,sz,k,p,tip,c,qs,st])=>`<div class="gi"><h3>${esc(n)}${c?'<span class="cold">Keep cold</span>':''}</h3><span class="small">${esc(sz)}</span><div class="nums"><div><b>${k}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><p>${esc(tip)}</p>${qs?`<div class="gst">${st.map(x=>`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div>`:''}</div>`).join('');
+const each=v=>v<1?Math.round(v*100)+'¢':'$'+v.toFixed(2);
+const priceLine=(k,pr)=>pr?`<p class="price"><b>${esc(pr[1])}</b> for ${pr[2]} at ${esc(pr[0])}<br>About ${each(pr[3]/pr[2])} each · ${(k*pr[2]).toLocaleString()} kcal per box · ${Math.round(k*pr[2]/pr[3])} kcal per $1</p>`:'';
+$('#gogrid').innerHTML=GO.map(([n,sz,k,p,tip,c,qs,st,pr])=>`<div class="gi"><h3>${esc(n)}${c?'<span class="cold">Keep cold</span>':''}</h3><span class="small">${esc(sz)}</span><div class="nums"><div><b>${k}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><p>${esc(tip)}</p>${priceLine(k,pr)}${qs?`<div class="gst">${st.map(x=>`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div>`:''}</div>`).join('');
 $('#combos').innerHTML=COMBO.map(([n,items,k,p])=>`<div class="cb"><h3>${esc(n)}</h3><div class="nums"><div><b>${k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 const I=[
 ['Whey protein','Buy the 5 lb tub, not the 2 lb. Look for an "NSF Certified for Sport" or "Informed Sport" seal, which means it’s tested for banned substances.','whey protein 5 lb',['Costco','Walmart','Amazon']],
