@@ -45,7 +45,7 @@ input{min-height:44px;border-radius:10px;border:2px solid var(--line);background
   <div>
    <h1>Alpha <span>Fuel</span></h1>
    <p class="lead">Smoothies, homemade shakes and easy meals for athletes who need to eat more, with the calories and protein for each, plus where to buy it all for less.</p>
-   <div class="jump"><a href="#recipes">Recipes</a><a href="#buy" class="alt">Where to buy</a></div>
+   <div class="jump"><a href="#recipes">Recipes</a><a href="#go">On the go</a><a href="#buy" class="alt">Where to buy</a></div>
   </div>
   <div class="glass" aria-hidden="true">
    <svg viewBox="0 0 360 330">
@@ -105,6 +105,35 @@ input{min-height:44px;border-radius:10px;border:2px solid var(--line);background
   <div class="grid" id="grid"></div>
   <div class="boost"><b>Need more?</b><span>+1 tbsp olive oil in a smoothie ≈ 120 kcal, you won't taste it</span><span>+2 tbsp peanut butter ≈ 190</span><span>+½ cup dry oats ≈ 150</span><span>Whole milk instead of water ≈ +150 a cup</span></div>
   <p class="small" style="margin-top:14px">Calories and protein are about, worked out from typical labels. Brands and portions vary.</p>
+ </div>
+</section>
+
+<style>
+#go{background:var(--soft)}
+#go .intro{max-width:62ch;margin:10px 0 20px}
+.ggrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.gi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:4px;align-content:start}
+.gi h3{font:700 17px/1.25 Archivo,sans-serif}
+.gi .nums b{font-size:24px}
+.gi p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.combos{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:26px}
+.cb{background:var(--blk);color:#fff;border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.cb h3{font-size:20px}
+.cb .nums b{color:var(--gold)}.cb .nums b.p{color:#fff}.cb .nums span{color:#c9cec9}
+.cb ul{margin:0;padding-left:18px;font-size:15px;color:#e6e8e6}
+.gst{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gst a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:8px;background:var(--soft);font-weight:600;font-size:13px;text-decoration:none}
+.gst a:hover{background:var(--grn);color:#fff}
+.cold{display:inline-block;font-size:12px;font-weight:700;background:#d6e9f7;color:#0d3a5c;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+</style>
+<section id="go" class="band">
+ <div class="wrap">
+  <h2>Quick calories on the go</h2>
+  <p class="intro">No blender, no kitchen. Keep a few of these in your bag, car or locker, or grab them at a gas station between school and practice.</p>
+  <div class="ggrid" id="gogrid"></div>
+  <h2 style="font-size:clamp(22px,3vw,30px);margin-top:30px">Grab-and-go combos</h2>
+  <div class="combos" id="combos"></div>
+  <p class="small" style="margin-top:14px">Calories and protein are about. Labels vary by brand and size. <span class="cold">Keep cold</span> means a cooler or eat within a couple of hours.</p>
  </div>
 </section>
 
@@ -191,6 +220,33 @@ $('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#q').addEventListener('input',e=>{q=e.target.value;render()});
 
 const S={Costco:'https://www.costco.com/CatalogSearch?keyword=',Walmart:'https://www.walmart.com/search?q=',Target:'https://www.target.com/s?searchTerm=',Amazon:'https://www.amazon.com/s?k='};
+
+const GO=[
+['Chocolate milk','16 oz bottle',400,16,'The best gas-station pick: carbs, protein and fluid in one.',1],
+['Trail mix','½ cup',350,10,'Get the kind with nuts, raisins and chocolate. Pre-bag portions.',0],
+['Bagel + peanut butter','1 bagel, 2 tbsp PB',490,18,'Make it before you leave. Holds up all day.',0],
+['PB&J sandwich','1 sandwich',400,14,'Make 3 at once on Sunday and bag them.',0],
+['Beef jerky','2 oz',160,18,'Lots of protein, no fridge needed.',0],
+['Boost Very High Calorie','8 oz bottle',530,22,'The most calories in the smallest drink. No fridge needed until opened.',0,'boost very high calorie',['Walmart','Target','Amazon']],
+['Ensure Plus','8 oz bottle',350,16,'Made for gaining weight. Vanilla has a little less protein (13 g).',0,'ensure plus',['Costco','Walmart','Target']],
+['Core Power Elite','14 oz bottle',230,42,'Not as many calories, but the most protein. Shelf-stable, so it can ride in your bag.',0,'core power elite 42g',['Costco','Walmart','Target']],
+['Mini muffin bites','1 pouch (4 muffins)',190,2,'Kirkland Signature at Costco comes 20 pouches to a box. Entenmann’s Little Bites are the same idea anywhere.',0,'mini muffin bites',['Costco','Walmart','Target']],
+['Banana + peanut butter pack','1 banana, 1 squeeze pack',310,8,'Single-serve squeeze packs fit in any pocket.',0],
+['Granola bars','2 bars',380,8,'Pick ones with at least 200 kcal each.',0],
+['Peanut butter crackers','1 sleeve (6)',200,4,'Cheap, sturdy, and every vending machine has them.',0],
+['String cheese','2 sticks',160,14,'Easy protein for after lifting.',1],
+['Hard-boiled eggs','2 eggs',140,12,'Boil a dozen on Sunday.',1],
+['Mixed nuts','¼ cup',200,6,'The most calories for the space in your bag.',0]
+];
+const COMBO=[
+['The bag stash',['½ cup trail mix','2 oz beef jerky','1 Core Power Elite'],740,70],
+['Before school',['1 Boost Very High Calorie','2 pouches mini muffin bites'],910,26],
+['Gas station stop',['16 oz chocolate milk','1 sleeve peanut butter crackers','1 banana'],720,21],
+['After practice',['Bagel with 2 tbsp peanut butter','16 oz chocolate milk'],890,34],
+['Long tournament day',['2 PB&J sandwiches','½ cup trail mix','2 granola bars'],1530,46]
+];
+$('#gogrid').innerHTML=GO.map(([n,sz,k,p,tip,c,qs,st])=>`<div class="gi"><h3>${esc(n)}${c?'<span class="cold">Keep cold</span>':''}</h3><span class="small">${esc(sz)}</span><div class="nums"><div><b>${k}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><p>${esc(tip)}</p>${qs?`<div class="gst">${st.map(x=>`<a href="${S[x]+encodeURIComponent(qs)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div>`:''}</div>`).join('');
+$('#combos').innerHTML=COMBO.map(([n,items,k,p])=>`<div class="cb"><h3>${esc(n)}</h3><div class="nums"><div><b>${k.toLocaleString()}</b><span>kcal</span></div><div><b class="p">${p}</b><span>g protein</span></div></div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 const I=[
 ['Whey protein','Buy the 5 lb tub, not the 2 lb. Look for an "NSF Certified for Sport" or "Informed Sport" seal, which means it’s tested for banned substances.','whey protein 5 lb',['Costco','Walmart','Amazon']],
 ['Peanut butter','Store-brand 40 oz jar or a 2-pack. Same peanuts.','peanut butter 40 oz',['Costco','Walmart','Target']],
